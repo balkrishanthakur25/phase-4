@@ -1,0 +1,307 @@
+:root {
+  --bg: #f6efe4;
+  --bg-accent: #e9ddd0;
+  --surface: rgba(255, 252, 247, 0.88);
+  --surface-strong: #fffdf9;
+  --line: rgba(103, 78, 55, 0.14);
+  --text: #201815;
+  --muted: #6f6258;
+  --brand: #b6532f;
+  --brand-deep: #8b3d21;
+  --brand-soft: #f3dfd2;
+  --ai-bubble: #f1e5da;
+  --user-bubble: linear-gradient(135deg, #b6532f, #cf7a42);
+  --shadow-lg: 0 28px 70px rgba(61, 34, 20, 0.14);
+  --shadow-md: 0 16px 34px rgba(78, 43, 25, 0.1);
+  --radius-xl: 30px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", "Poppins", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.92), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(182, 83, 47, 0.18), transparent 28%),
+    linear-gradient(135deg, var(--bg) 0%, #f8f4ee 46%, var(--bg-accent) 100%);
+  color: var(--text);
+  padding: 32px 18px;
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(8px);
+}
+
+body::before {
+  width: 260px;
+  height: 260px;
+  top: 30px;
+  right: 8%;
+  background: rgba(182, 83, 47, 0.12);
+}
+
+body::after {
+  width: 320px;
+  height: 320px;
+  left: -70px;
+  bottom: -40px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(20px);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.header h2 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+
+.header p {
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+  box-shadow: inset 0 0 0 1px rgba(103, 78, 55, 0.08);
+}
+
+.tab:hover {
+  transform: translateY(-2px);
+  color: var(--text);
+  box-shadow: 0 12px 20px rgba(75, 46, 29, 0.08);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+  color: #fff7f2;
+  box-shadow: 0 14px 28px rgba(139, 61, 33, 0.28);
+}
+
+.history {
+  height: 430px;
+  overflow-y: auto;
+  padding: 20px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(249, 243, 236, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(182, 83, 47, 0.55) transparent;
+}
+
+.history::-webkit-scrollbar {
+  width: 9px;
+}
+
+.history::-webkit-scrollbar-thumb {
+  background: rgba(182, 83, 47, 0.55);
+  border-radius: 999px;
+}
+
+.message {
+  max-width: 82%;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  font-size: 0.97rem;
+  box-shadow: var(--shadow-md);
+  animation: riseUp 0.28s ease;
+}
+
+.user {
+  margin-left: auto;
+  border-bottom-right-radius: 6px;
+  background: var(--user-bubble);
+  color: #fff9f5;
+}
+
+.ai {
+  border-bottom-left-radius: 6px;
+  background: var(--ai-bubble);
+  color: var(--text);
+}
+
+#composer-form {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  padding: 14px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(103, 78, 55, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+textarea {
+  flex: 1;
+  min-height: 78px;
+  padding: 16px 18px;
+  border: 1px solid rgba(103, 78, 55, 0.14);
+  border-radius: 18px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+textarea::placeholder {
+  color: #998a7f;
+}
+
+textarea:focus {
+  border-color: rgba(182, 83, 47, 0.48);
+  box-shadow: 0 0 0 4px rgba(182, 83, 47, 0.12);
+  transform: translateY(-1px);
+}
+
+button {
+  padding: 15px 24px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+  color: #fff8f3;
+  cursor: pointer;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  box-shadow: 0 16px 26px rgba(139, 61, 33, 0.24);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  .container {
+    padding: 22px 16px;
+    border-radius: 24px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+  }
+
+  .nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .history {
+    height: 360px;
+    padding: 16px;
+  }
+
+  .message {
+    max-width: 100%;
+  }
+
+  #composer-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    grid-template-columns: 1fr;
+  }
+
+  .header h2 {
+    font-size: 1.9rem;
+  }
+
+  .history {
+    height: 320px;
+    border-radius: 20px;
+  }
+
+  textarea {
+    min-height: 120px;
+  }
+}

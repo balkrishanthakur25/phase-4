@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Content Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h2 id="title"></h2>
+      <p id="description"></p>
+    </div>
+
+    <div class="nav">
+      <button class="tab active" data-tool="ask" type="button">Ask</button>
+      <button class="tab" data-tool="summarize" type="button">Summarize</button>
+      <button class="tab" data-tool="ideas" type="button">Ideas</button>
+      <button class="tab" data-tool="definition" type="button">Definition</button>
+    </div>
+
+    <div id="history" class="history"></div>
+
+    <form id="composer-form">
+      <textarea id="input" placeholder="Type here..."></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
